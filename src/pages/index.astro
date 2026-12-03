@@ -3,11 +3,9 @@ import Base from '../layouts/Base.astro';
 import ClusterMap from '../components/ClusterMap.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { SITE_TITLE, SITE_DESCRIPTION, AUTHOR, TAGLINE, SKILLS, SOCIAL } from '../consts';
-import { getCollection } from 'astro:content';
+import { getProjects } from '../projects';
 
-const allProjects = (await getCollection('projects')).sort(
-	(a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
-);
+const allProjects = await getProjects();
 const featured = allProjects.filter((p) => p.data.featured).slice(0, 4);
 const highlight = featured.length ? featured : allProjects.slice(0, 4);
 ---

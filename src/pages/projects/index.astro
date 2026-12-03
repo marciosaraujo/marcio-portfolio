@@ -2,11 +2,9 @@
 import Base from '../../layouts/Base.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import { SITE_TITLE, CATEGORY_LABELS } from '../../consts';
-import { getCollection } from 'astro:content';
+import { getProjects } from '../../projects';
 
-const projects = (await getCollection('projects')).sort(
-	(a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
-);
+const projects = await getProjects();
 
 // Only categories that actually have projects become filters.
 const usedCategories = [...new Set(projects.map((p) => p.data.category))];

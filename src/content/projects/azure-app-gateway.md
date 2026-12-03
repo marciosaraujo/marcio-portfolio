@@ -7,6 +7,7 @@ repoUrl: "https://github.com/marciosaraujo/azure-app-gateway"
 featured: true
 coverImage: "/projects/azure-app-gateway.svg"
 date: 2026-12-03
+order: 4
 ---
 
 The public entry of my Azure labs: an **Application Gateway** with a web application

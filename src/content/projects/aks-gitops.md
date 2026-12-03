@@ -7,6 +7,7 @@ repoUrl: "https://github.com/marciosaraujo/aks-gitops"
 featured: true
 coverImage: "/projects/aks-gitops.svg"
 date: 2026-12-03
+order: 2
 ---
 
 A private **AKS** cluster that plugs into the hub-spoke network of my

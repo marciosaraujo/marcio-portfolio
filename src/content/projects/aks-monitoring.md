@@ -7,6 +7,7 @@ repoUrl: "https://github.com/marciosaraujo/aks-monitoring"
 featured: true
 coverImage: "/projects/aks-monitoring.svg"
 date: 2026-12-03
+order: 3
 ---
 
 Service level objectives for the app running in my

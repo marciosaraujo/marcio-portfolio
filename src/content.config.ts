@@ -16,6 +16,7 @@ const projects = defineCollection({
 		featured: z.boolean().default(false),
 		coverImage: z.string().optional(),
 		date: z.coerce.date(),
+		order: z.number().default(0), // position among projects with the same date
 	}),
 });
 
