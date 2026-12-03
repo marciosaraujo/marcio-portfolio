@@ -1,0 +1,67 @@
+<svg width="1200" height="600" viewBox="0 0 1200 600" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A Git branch feeding a Kubernetes cluster that runs pods in three zones">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0f1a2b"/>
+      <stop offset="1" stop-color="#0a111d"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0" r="0.9">
+      <stop offset="0" stop-color="#e07a2f" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#e07a2f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffa561"/>
+      <stop offset="1" stop-color="#e07a2f"/>
+    </linearGradient>
+    <radialGradient id="nodeGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#e07a2f" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#e07a2f" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="600" fill="url(#bg)"/>
+  <rect width="1200" height="600" fill="url(#glow)"/>
+
+  <!-- Subtle grid -->
+  <g stroke="#ffffff" stroke-opacity="0.04" stroke-width="1">
+    <path d="M0 100H1200M0 200H1200M0 300H1200M0 400H1200M0 500H1200"/>
+    <path d="M100 0V600M200 0V600M300 0V600M400 0V600M500 0V600M600 0V600M700 0V600M800 0V600M900 0V600M1000 0V600M1100 0V600"/>
+  </g>
+
+  <!-- Git history -->
+  <g stroke="#ffa561" stroke-width="5" stroke-linecap="round" fill="none">
+    <path d="M150 130V470"/>
+    <path d="M150 220C150 270 250 250 250 300C250 350 150 330 150 380"/>
+  </g>
+  <g fill="#121d30" stroke="#ffdcc0" stroke-width="5">
+    <circle cx="150" cy="150" r="15"/><circle cx="150" cy="220" r="15"/><circle cx="250" cy="300" r="15"/><circle cx="150" cy="380" r="15"/><circle cx="150" cy="450" r="15"/>
+  </g>
+
+  <!-- Sync -->
+  <path d="M290 300H390" stroke="#ffa561" stroke-width="3" stroke-linecap="round"/>
+  <path d="M510 300H610" stroke="#ffa561" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="450" cy="300" r="130" fill="url(#nodeGlow)"/>
+  <circle cx="450" cy="300" r="60" fill="#121d30" stroke="url(#accent)" stroke-width="2.5"/>
+  <g stroke="#ffdcc0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M424 292A28 28 0 0 1 474 286M476 268V288H456"/>
+    <path d="M476 308A28 28 0 0 1 426 314M424 332V312H444"/>
+  </g>
+
+  <!-- Cluster -->
+  <rect x="610" y="80" width="490" height="440" rx="26" fill="#101a2b" fill-opacity="0.6" stroke="#33445f" stroke-width="2" stroke-dasharray="8 8"/>
+  <rect x="640" y="120" width="130" height="360" rx="18" fill="#121d30" stroke="#33445f" stroke-width="2"/>
+  <rect x="675" y="146" width="60" height="9" rx="4.5" fill="#5d7396"/>
+  <polygon points="705.0,189.0 736.2,207.0 736.2,243.0 705.0,261.0 673.8,243.0 673.8,207.0" fill="#e07a2f" stroke="#ffdcc0" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="705.0,284.0 736.2,302.0 736.2,338.0 705.0,356.0 673.8,338.0 673.8,302.0" fill="#ffa561" stroke="#ffdcc0" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="705.0,379.0 736.2,397.0 736.2,433.0 705.0,451.0 673.8,433.0 673.8,397.0" fill="#1a2740" stroke="#33445f" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="790" y="120" width="130" height="360" rx="18" fill="#121d30" stroke="#33445f" stroke-width="2"/>
+  <rect x="825" y="146" width="60" height="9" rx="4.5" fill="#5d7396"/>
+  <polygon points="855.0,189.0 886.2,207.0 886.2,243.0 855.0,261.0 823.8,243.0 823.8,207.0" fill="#e07a2f" stroke="#ffdcc0" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="855.0,284.0 886.2,302.0 886.2,338.0 855.0,356.0 823.8,338.0 823.8,302.0" fill="#1a2740" stroke="#33445f" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="855.0,379.0 886.2,397.0 886.2,433.0 855.0,451.0 823.8,433.0 823.8,397.0" fill="#e07a2f" stroke="#ffdcc0" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="940" y="120" width="130" height="360" rx="18" fill="#121d30" stroke="#33445f" stroke-width="2"/>
+  <rect x="975" y="146" width="60" height="9" rx="4.5" fill="#5d7396"/>
+  <polygon points="1005.0,189.0 1036.2,207.0 1036.2,243.0 1005.0,261.0 973.8,243.0 973.8,207.0" fill="#1a2740" stroke="#33445f" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="1005.0,284.0 1036.2,302.0 1036.2,338.0 1005.0,356.0 973.8,338.0 973.8,302.0" fill="#ffa561" stroke="#ffdcc0" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="1005.0,379.0 1036.2,397.0 1036.2,433.0 1005.0,451.0 973.8,433.0 973.8,397.0" fill="#e07a2f" stroke="#ffdcc0" stroke-width="2" stroke-linejoin="round"/>
+</svg>
