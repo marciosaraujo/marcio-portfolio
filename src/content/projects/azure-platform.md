@@ -11,7 +11,8 @@ date: 2026-12-03
 
 A small but complete Azure environment, written in **Terraform**. A central
 firewall controls what enters and leaves, the web tier runs in three availability
-zones, and the data sits in storage that has no public access.
+zones, and the data sits in storage that has no public access. A second lab,
+[AKS GitOps](/projects/aks-gitops/), adds a private AKS cluster to the same hub.
 
 This is a **reference lab**: the code is validated and tested, but it is not a
 running environment and I have not deployed it to Azure. What it shows is how I
@@ -60,5 +61,5 @@ failover time can only be checked in Azure.
 - It is a single-region design, so losing the region takes it down.
 - It serves HTTP only. TLS and a web application firewall would need Application
   Gateway or Front Door.
-- Left running, it would cost about US$ 0.47 per hour at December 2026 retail
-  prices, mostly for the firewall.
+- Left running, it would cost about US$ 0.47 per hour at December 2026 retail prices,
+  mostly for the firewall.
