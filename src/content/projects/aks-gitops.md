@@ -12,6 +12,7 @@ date: 2026-12-03
 A private **AKS** cluster that plugs into the hub-spoke network of my
 [Azure Platform](/projects/azure-platform/) lab as a new spoke. **Terraform** builds
 everything up to the cluster, and **Argo CD** deploys what runs inside it.
+A third lab, [AKS Monitoring](/projects/aks-monitoring/), monitors the app.
 
 This is a **reference lab**: the code is validated and tested, but it is not a
 running environment and I have not deployed it to Azure. What it shows is how I

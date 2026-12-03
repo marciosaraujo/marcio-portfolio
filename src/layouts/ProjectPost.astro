@@ -125,6 +125,21 @@ const toc = headings.filter((h) => h.depth === 2);
 	.prose :global(li::marker) {
 		color: var(--accent);
 	}
+	.prose :global(table) {
+		width: 100%;
+		margin: 0 0 1.5rem;
+		border-collapse: collapse;
+	}
+	.prose :global(th),
+	.prose :global(td) {
+		padding: 0.6rem 1rem 0.6rem 0;
+		border-bottom: 1px solid var(--line);
+		text-align: left;
+		vertical-align: top;
+	}
+	.prose :global(th) {
+		color: var(--ink);
+	}
 	@media (max-width: 860px) {
 		.page-head,
 		.columns {

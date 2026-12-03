@@ -1,0 +1,43 @@
+<svg width="1200" height="600" viewBox="0 0 1200 600" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A chart where the error budget burn rate crosses the alert threshold and recovers">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0f1a2b"/>
+      <stop offset="1" stop-color="#0a111d"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0" r="0.9">
+      <stop offset="0" stop-color="#e07a2f" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#e07a2f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffa561"/>
+      <stop offset="1" stop-color="#e07a2f"/>
+    </linearGradient>
+    <radialGradient id="nodeGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#e07a2f" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#e07a2f" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="600" fill="url(#bg)"/>
+  <rect width="1200" height="600" fill="url(#glow)"/>
+
+  <!-- Subtle grid -->
+  <g stroke="#ffffff" stroke-opacity="0.04" stroke-width="1">
+    <path d="M0 100H1200M0 200H1200M0 300H1200M0 400H1200M0 500H1200"/>
+    <path d="M100 0V600M200 0V600M300 0V600M400 0V600M500 0V600M600 0V600M700 0V600M800 0V600M900 0V600M1000 0V600M1100 0V600"/>
+  </g>
+
+  <rect x="100" y="80" width="1000" height="440" rx="26" fill="#101a2b" fill-opacity="0.7" stroke="#33445f" stroke-width="2"/>
+  <g stroke="#33445f" stroke-opacity="0.6" stroke-width="2"><path d="M130 180H1070M130 350H1070M130 480H1070"/></g>
+  <path d="M130 260H1070" stroke="#ffdcc0" stroke-width="4" stroke-dasharray="14 12"/>
+  <path d="M130 430C180.0 430 180.0 424 230 424C275.0 424 275.0 432 320 432C365.0 432 365.0 420 410 420C445.0 420 445.0 426 480 426C510.0 426 510.0 300 540 300C565.0 300 565.0 165 590 165C615.0 165 615.0 150 640 150C665.0 150 665.0 190 690 190C720.0 190 720.0 330 750 330C785.0 330 785.0 410 820 410C860.0 410 860.0 424 900 424C940.0 424 940.0 418 980 418C1025.0 418 1025.0 426 1070 426L1070 480L130 480Z" fill="#e07a2f" fill-opacity="0.18"/>
+  <path d="M130 430C180.0 430 180.0 424 230 424C275.0 424 275.0 432 320 432C365.0 432 365.0 420 410 420C445.0 420 445.0 426 480 426C510.0 426 510.0 300 540 300C565.0 300 565.0 165 590 165C615.0 165 615.0 150 640 150C665.0 150 665.0 190 690 190C720.0 190 720.0 330 750 330C785.0 330 785.0 410 820 410C860.0 410 860.0 424 900 424C940.0 424 940.0 418 980 418C1025.0 418 1025.0 426 1070 426" stroke="#ffa561" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="555" cy="260" r="70" fill="url(#nodeGlow)"/>
+  <circle cx="555" cy="260" r="15" fill="#121d30" stroke="#ffdcc0" stroke-width="6"/>
+  <g transform="translate(900 150)">
+    <rect x="-60" y="-44" width="200" height="88" rx="18" fill="#121d30" stroke="url(#accent)" stroke-width="2.5"/>
+    <path d="M-30 14H14L6 2V-10A14 14 0 0 0 -22 -10V2Z" fill="#ffa561"/><path d="M-14 20A7 7 0 0 0 -2 20Z" fill="#ffa561"/>
+    <rect x="34" y="-14" width="80" height="10" rx="5" fill="#5d7396"/><rect x="34" y="6" width="54" height="9" rx="4.5" fill="#33445f"/>
+  </g>
+</svg>
