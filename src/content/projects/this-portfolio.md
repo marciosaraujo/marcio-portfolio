@@ -4,7 +4,7 @@ description: "Static site built with Astro and deployed to Cloudflare Workers, w
 category: "platform"
 tech: ["Astro", "Cloudflare Workers", "Wrangler", "TypeScript", "GitHub Actions"]
 repoUrl: "https://github.com/marciosaraujo/astro-blog-starter-template"
-featured: true
+featured: false
 coverImage: "/projects/this-portfolio.svg"
 date: 2026-06-14
 ---
