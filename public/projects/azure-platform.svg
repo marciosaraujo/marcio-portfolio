@@ -1,0 +1,72 @@
+<svg width="1200" height="600" viewBox="0 0 1200 600" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Traffic enters a hub firewall, reaches a load balancer and is spread over three availability zones, one of which is down">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0f1a2b"/>
+      <stop offset="1" stop-color="#0a111d"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0" r="0.9">
+      <stop offset="0" stop-color="#e07a2f" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#e07a2f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffa561"/>
+      <stop offset="1" stop-color="#e07a2f"/>
+    </linearGradient>
+    <radialGradient id="nodeGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#e07a2f" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#e07a2f" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="600" fill="url(#bg)"/>
+  <rect width="1200" height="600" fill="url(#glow)"/>
+
+  <!-- Subtle grid -->
+  <g stroke="#ffffff" stroke-opacity="0.04" stroke-width="1">
+    <path d="M0 100H1200M0 200H1200M0 300H1200M0 400H1200M0 500H1200"/>
+    <path d="M100 0V600M200 0V600M300 0V600M400 0V600M500 0V600M600 0V600M700 0V600M800 0V600M900 0V600M1000 0V600M1100 0V600"/>
+  </g>
+
+  <!-- Peering and fan-out -->
+  <g stroke="#ffa561" stroke-width="3" stroke-opacity="0.8" stroke-linecap="round" fill="none">
+    <path d="M60 300H170"/>
+    <path d="M370 300H540"/>
+    <path d="M660 280C720 250 730 170 790 170"/>
+    <path d="M660 300H790"/>
+    <path d="M660 320C720 350 730 430 790 430" stroke="#5d7396" stroke-dasharray="4 12"/>
+  </g>
+
+  <!-- Hub: firewall -->
+  <circle cx="270" cy="300" r="190" fill="url(#nodeGlow)"/>
+  <rect x="170" y="200" width="200" height="200" rx="22" fill="#121d30" stroke="url(#accent)" stroke-width="2.5"/>
+  <g fill="#ffa561">
+    <rect x="205" y="245" width="60" height="26" rx="5"/>
+    <rect x="275" y="245" width="60" height="26" rx="5" fill="#e07a2f"/>
+    <rect x="205" y="281" width="25" height="26" rx="5" fill="#e07a2f"/>
+    <rect x="240" y="281" width="60" height="26" rx="5" fill="#ffdcc0"/>
+    <rect x="310" y="281" width="25" height="26" rx="5"/>
+    <rect x="205" y="317" width="60" height="26" rx="5"/>
+    <rect x="275" y="317" width="60" height="26" rx="5" fill="#e07a2f"/>
+  </g>
+
+  <!-- Spoke -->
+  <rect x="500" y="80" width="600" height="440" rx="26" fill="#101a2b" fill-opacity="0.6" stroke="#33445f" stroke-width="2" stroke-dasharray="8 8"/>
+  <rect x="540" y="240" width="120" height="120" rx="18" fill="#1a2740" stroke="#ffa561" stroke-width="2"/>
+  <path d="M572 300H600M600 300L628 274M600 300H628M600 300L628 326" stroke="#ffdcc0" stroke-width="5" stroke-linecap="round"/>
+
+  <rect x="790" y="120" width="270" height="100" rx="16" fill="#121d30" stroke="#ffa561" stroke-width="2"/>
+  <circle cx="826" cy="170" r="10" fill="#28c840"/>
+  <rect x="856" y="154" width="150" height="10" rx="5" fill="#5d7396"/>
+  <rect x="856" y="176" width="100" height="9" rx="4.5" fill="#33445f"/>
+
+  <rect x="790" y="250" width="270" height="100" rx="16" fill="#121d30" stroke="#ffa561" stroke-width="2"/>
+  <circle cx="826" cy="300" r="10" fill="#28c840"/>
+  <rect x="856" y="284" width="150" height="10" rx="5" fill="#5d7396"/>
+  <rect x="856" y="306" width="100" height="9" rx="4.5" fill="#33445f"/>
+
+  <rect x="790" y="380" width="270" height="100" rx="16" fill="#121d30" stroke="#33445f" stroke-dasharray="8 8" stroke-width="2"/>
+  <circle cx="826" cy="430" r="10" fill="#5d7396"/>
+  <rect x="856" y="414" width="150" height="10" rx="5" fill="#33445f"/>
+  <rect x="856" y="436" width="100" height="9" rx="4.5" fill="#33445f"/>
+</svg>
