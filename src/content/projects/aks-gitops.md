@@ -12,7 +12,8 @@ date: 2026-12-03
 A private **AKS** cluster that plugs into the hub-spoke network of my
 [Azure Platform](/projects/azure-platform/) lab as a new spoke. **Terraform** builds
 everything up to the cluster, and **Argo CD** deploys what runs inside it.
-A third lab, [AKS Monitoring](/projects/aks-monitoring/), monitors the app.
+[Azure App Gateway](/projects/azure-app-gateway/) publishes the app over HTTPS, and
+[AKS Monitoring](/projects/aks-monitoring/) watches it.
 
 This is a **reference lab**: the code is validated and tested, but it is not a
 running environment and I have not deployed it to Azure. What it shows is how I
@@ -25,8 +26,8 @@ design a cluster and where I draw the line between infrastructure and applicatio
   overlay network with Cilium.
 - **Access.** No public API endpoint and no local admin account. People sign in with
   Entra ID and are authorised by Azure RBAC.
-- **Traffic.** Requests enter through the hub firewall and reach an internal address
-  managed by Gateway API. All outbound traffic goes back through the same firewall,
+- **Traffic.** Requests come from the Application Gateway, pass through the hub firewall and
+  reach an internal address managed by Gateway API. All outbound traffic goes back through the same firewall,
   which only allows what AKS and Argo CD need.
 - **Workload.** A Helm chart with pods spread across zones, autoscaling, a disruption
   budget and a network policy.
@@ -68,7 +69,8 @@ time can only be checked in Azure.
 
 ## Limits
 
-- It is a single-region design and serves HTTP only.
+- It is a single-region design. TLS ends at the Application Gateway, and the cluster
+  speaks HTTP inside the private network.
 - Argo CD has no single sign-on in this lab.
 - Left running, it would cost about US$ 0.65 per hour at December 2026 retail prices,
   on top of the US$ 0.47 of the hub lab.

@@ -8,9 +8,10 @@ interface Props {
 }
 // One slot per lit node, in grid coordinates. Extra projects are not drawn.
 const SLOTS = [
-	[0, 4],
+	[1, 4],
 	[4, 1],
-	[6, 7],
+	[7, 10],
+	[10, 7],
 ];
 const lit = Astro.props.projects.slice(0, SLOTS.length).map((p, n) => ({ id: p.id, at: SLOTS[n] }));
 
@@ -39,16 +40,17 @@ const a = 40; // half block width
 const b = 20; // half block height
 const line = (points: number[][]) => 'M' + points.map(([i, j]) => iso(i, j).join(' ')).join('L');
 const routes = [
-	line([[4, 1], [4, 2], [2, 2], [2, 5], [0, 5], [0, 4]]),
-	line([[0, 4], [0, 5], [5, 5], [5, 7], [6, 7]]),
-	line([[4, 1], [5, 1], [5, 7], [6, 7]]),
-	line([[-14, 5], [0, 5]]),
+	line([[4, 1], [4, 2], [2, 2], [2, 4], [1, 4]]),
+	line([[1, 4], [1, 5], [5, 5], [5, 8], [8, 8], [8, 10], [7, 10]]),
+	line([[4, 1], [5, 1], [5, 5], [8, 5], [8, 8], [10, 8], [10, 7]]),
+	line([[-14, 5], [1, 5]]),
 	line([[5, 1], [5, -14]]),
-	line([[5, 7], [5, 20]]),
+	line([[8, 10], [8, 20]]),
+	line([[10, 8], [20, 8]]),
 ];
 ---
 
-<svg class="cluster" viewBox="-400 -170 800 560" role="group" aria-label="Map of deployed projects">
+<svg class="cluster" viewBox="-400 -100 800 560" role="group" aria-label="Map of deployed projects">
 	<defs>
 		{
 			[...HEIGHTS, LIT_HEIGHT].map((h) => (
