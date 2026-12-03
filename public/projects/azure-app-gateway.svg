@@ -1,0 +1,51 @@
+<svg width="1200" height="600" viewBox="0 0 1200 600" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="An encrypted connection enters a gateway with a shield, which sends it to two private apps and blocks an attack">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0f1a2b"/>
+      <stop offset="1" stop-color="#0a111d"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0" r="0.9">
+      <stop offset="0" stop-color="#e07a2f" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#e07a2f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffa561"/>
+      <stop offset="1" stop-color="#e07a2f"/>
+    </linearGradient>
+    <radialGradient id="nodeGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#e07a2f" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#e07a2f" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="600" fill="url(#bg)"/>
+  <rect width="1200" height="600" fill="url(#glow)"/>
+
+  <!-- Subtle grid -->
+  <g stroke="#ffffff" stroke-opacity="0.04" stroke-width="1">
+    <path d="M0 100H1200M0 200H1200M0 300H1200M0 400H1200M0 500H1200"/>
+    <path d="M100 0V600M200 0V600M300 0V600M400 0V600M500 0V600M600 0V600M700 0V600M800 0V600M900 0V600M1000 0V600M1100 0V600"/>
+  </g>
+
+  <path d="M60 300H440M640 300C720 300 720 190 800 190M640 300C720 300 720 410 800 410" stroke="#ffa561" stroke-width="5" stroke-linecap="round"/>
+  <path d="M60 440C220 440 260 390 350 365" stroke="#5d7396" stroke-width="4" stroke-dasharray="12 12" stroke-linecap="round"/>
+  <path d="M362 342L386 366M386 342L362 366" stroke="#ffdcc0" stroke-width="6" stroke-linecap="round"/>
+  <!-- Padlock on the incoming connection -->
+  <rect x="176" y="248" width="104" height="104" rx="20" fill="#121d30" stroke="url(#accent)" stroke-width="2.5"/>
+  <path d="M212 296V284A16 16 0 0 1 244 284V296" stroke="#ffdcc0" stroke-width="6"/>
+  <rect x="202" y="294" width="52" height="36" rx="7" fill="#ffa561"/>
+  <!-- Gateway -->
+  <circle cx="540" cy="300" r="190" fill="url(#nodeGlow)"/>
+  <rect x="440" y="200" width="200" height="200" rx="26" fill="#121d30" stroke="url(#accent)" stroke-width="3"/>
+  <path d="M540 232L596 252V300C596 336 572 358 540 372C508 358 484 336 484 300V252Z" fill="#e07a2f"/>
+  <path d="M540 232L596 252V300C596 336 572 358 540 372Z" fill="#ffa561"/>
+  <path d="M514 300L534 320L568 282" stroke="#121d30" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Apps -->
+  <rect x="800" y="120" width="290" height="140" rx="20" fill="#121d30" stroke="#33445f" stroke-width="2.5"/>
+  <rect x="800" y="340" width="290" height="140" rx="20" fill="#121d30" stroke="#33445f" stroke-width="2.5"/>
+  <g fill="#ffa561"><rect x="836" y="152" width="76" height="20" rx="5"/><rect x="836" y="180" width="76" height="20" rx="5" fill="#e07a2f"/><rect x="836" y="208" width="76" height="20" rx="5"/></g>
+  <path d="M874 368L911 389V431L874 452L837 431V389Z" fill="#e07a2f"/><path d="M874 388L893 399V421L874 432L855 421V399Z" fill="#ffdcc0"/>
+  <g fill="#5d7396"><rect x="948" y="172" width="104" height="12" rx="6"/><rect x="948" y="392" width="104" height="12" rx="6"/></g>
+  <g fill="#33445f"><rect x="948" y="200" width="68" height="11" rx="5.5"/><rect x="948" y="420" width="68" height="11" rx="5.5"/></g>
+</svg>
