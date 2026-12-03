@@ -7,6 +7,7 @@ repoUrl: "https://github.com/marciosaraujo/azure-platform"
 featured: true
 coverImage: "/projects/azure-platform.svg"
 date: 2026-12-03
+order: 1
 ---
 
 A small but complete Azure environment, written in **Terraform**. A central
