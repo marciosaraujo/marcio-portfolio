@@ -1,93 +1,11 @@
 ---
-import BaseHead from '../components/BaseHead.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import Background from '../components/Background.astro';
+import Base from '../layouts/Base.astro';
 import { SITE_TITLE, AUTHOR, SKILLS, SOCIAL } from '../consts';
 ---
 
-<!doctype html>
-<html lang="en">
-	<head>
-		<BaseHead title={`About · ${SITE_TITLE}`} description={`About ${AUTHOR}`} />
-		<style>
-			main {
-				width: 720px;
-				max-width: calc(100% - 2em);
-			}
-			h2 {
-				margin-top: 1.8em;
-				font-family: "Outfit", sans-serif;
-				font-weight: 600;
-				color: rgb(var(--black));
-			}
-			.skill-group {
-				margin-bottom: 1.2em;
-			}
-			.skill-group strong {
-				font-family: "Outfit", sans-serif;
-				font-weight: 600;
-				font-size: 0.95rem;
-				display: block;
-				margin-bottom: 0.25em;
-				color: rgb(var(--black));
-			}
-			.skill-group span {
-				font-size: 0.92rem;
-				color: rgb(var(--gray));
-			}
-			.contact a {
-				font-family: "JetBrains Mono", monospace;
-				font-weight: 600;
-				font-size: 0.9rem;
-				display: inline-block;
-				margin-right: 1.5em;
-				color: var(--accent-dark);
-				transition: opacity 0.2s ease;
-			}
-			:root[data-theme="light"] .contact a {
-				color: var(--accent);
-			}
-			.contact a:hover {
-				opacity: 0.85;
-			}
-			.lead {
-				font-size: 1.15rem;
-				color: rgb(var(--gray-dark));
-				margin: 0.5em 0 1.8em;
-			}
-			.lead strong {
-				color: rgb(var(--black));
-				font-weight: 600;
-			}
-			.focus {
-				list-style: none;
-				padding: 0;
-				margin: 0;
-				display: grid;
-				gap: 0.8em;
-			}
-			.focus li {
-				padding-left: 1.6em;
-				position: relative;
-				color: rgb(var(--gray-dark));
-			}
-			.focus li::before {
-				content: '✦';
-				position: absolute;
-				left: 0;
-				color: var(--accent-cyan);
-				font-size: 0.9rem;
-			}
-			:root[data-theme="light"] .focus li::before {
-				color: var(--accent);
-			}
-		</style>
-	</head>
-	<body>
-		<Background />
-		<Header />
-		<main>
+<Base title={`About · ${SITE_TITLE}`} description={`About ${AUTHOR}`}>
+	<div class="wrap">
+		<div class="page-head">
 			<h1>About</h1>
 			<p class="lead">
 				I work end to end: from infrastructure and automation to reliability,
@@ -96,7 +14,9 @@ import { SITE_TITLE, AUTHOR, SKILLS, SOCIAL } from '../consts';
 				showcases hands-on projects that demonstrate how I design, implement, and
 				evolve platforms that support real products in production.
 			</p>
+		</div>
 
+		<section>
 			<h2>What I focus on</h2>
 			<ul class="focus">
 				<li>Internal developer platforms that reduce toil and accelerate delivery.</li>
@@ -104,23 +24,71 @@ import { SITE_TITLE, AUTHOR, SKILLS, SOCIAL } from '../consts';
 				<li>Observability with SLOs and error budgets that drive concrete actions.</li>
 				<li>Cloud cost and capacity (FinOps) treated as first-class metrics for the business.</li>
 			</ul>
+		</section>
 
+		<section>
 			<h2>Tech stack</h2>
-			{
-				SKILLS.map((group) => (
-					<div class="skill-group">
-						<strong>{group.group}</strong>
-						<span>{group.items.join(' · ')}</span>
-					</div>
-				))
-			}
+			<dl>
+				{
+					SKILLS.map(({ group, items }) => (
+						<div>
+							<dt>{group}</dt>
+							<dd>{items.join(', ')}</dd>
+						</div>
+					))
+				}
+			</dl>
+		</section>
 
+		<section>
 			<h2>Contact</h2>
-			<p class="contact">
-				<a href={SOCIAL.github} target="_blank" rel="noopener">GitHub</a>
-				<a href={`mailto:${SOCIAL.email}`}>{SOCIAL.email}</a>
-			</p>
-		</main>
-		<Footer />
-	</body>
-</html>
+			<div class="actions">
+				<a class="btn primary" href={`mailto:${SOCIAL.email}`}>{SOCIAL.email}</a>
+				<a class="btn" href={SOCIAL.github} target="_blank" rel="noopener">GitHub</a>
+			</div>
+		</section>
+	</div>
+</Base>
+
+<style>
+	section {
+		display: grid;
+		grid-template-columns: 16rem minmax(0, 1fr);
+		gap: 1.25rem 2rem;
+		padding-block: 2.5rem;
+		border-top: 1px solid var(--line);
+	}
+	.focus {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		font-size: 1.15rem;
+		line-height: 1.5;
+		color: var(--ink);
+	}
+	.focus li + li {
+		margin-top: 1rem;
+	}
+	dl {
+		margin: 0;
+	}
+	dl div {
+		display: grid;
+		grid-template-columns: 15rem minmax(0, 1fr);
+		gap: 0 1.5rem;
+		margin-bottom: 0.85rem;
+	}
+	dt {
+		font-weight: 600;
+		color: var(--ink);
+	}
+	dd {
+		margin: 0;
+	}
+	@media (max-width: 860px) {
+		section,
+		dl div {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+</style>
