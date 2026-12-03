@@ -13,7 +13,7 @@ const path = Astro.url.pathname.replace(/\/?$/, '/');
 	<div class="wrap">
 		<a class="brand" href="/">
 			<img src="/favicon.svg" alt="" width="26" height="26" />
-			{AUTHOR}
+			<span>{AUTHOR}</span>
 		</a>
 		<nav aria-label="Main">
 			{
@@ -72,5 +72,27 @@ const path = Astro.url.pathname.replace(/\/?$/, '/');
 	nav a[aria-current] {
 		color: var(--ink);
 		border-bottom-color: var(--accent);
+	}
+	@media (max-width: 390px) {
+		.brand {
+			gap: 0.4rem;
+		}
+		nav a {
+			padding-inline: 0.4rem;
+		}
+	}
+	/* No room for the name: keep the icon, and the name for screen readers. */
+	@media (max-width: 370px) {
+		.brand span {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+		}
+		.brand {
+			min-height: 2.75rem;
+			padding-right: 1rem;
+		}
 	}
 </style>
