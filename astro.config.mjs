@@ -6,7 +6,7 @@ import cloudflare from "@astrojs/cloudflare";
 
 // https://astro.build/config
 export default defineConfig({
-	site: "https://marcio-portfolio.marciosaraujo.workers.dev",
+	site: "https://portfolio.marcioaraujo.workers.dev",
 	integrations: [sitemap()],
 	adapter: cloudflare({
 		platformProxy: {

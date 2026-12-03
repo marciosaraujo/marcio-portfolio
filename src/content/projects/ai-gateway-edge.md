@@ -4,7 +4,7 @@ description: "Full-stack AI gateway on a single Cloudflare Worker: a React UI an
 category: "platform"
 tech: ["Cloudflare Workers", "Hono", "React", "Vite", "TypeScript"]
 repoUrl: "https://github.com/marciosaraujo/ai-gateway-edge"
-demoUrl: "https://ai-gateway-edge.marciosaraujo.workers.dev/"
+demoUrl: "https://ai-gateway-edge.marcioaraujo.workers.dev/"
 featured: true
 coverImage: "/projects/ai-gateway-edge.svg"
 date: 2026-06-10

@@ -2,14 +2,16 @@
 
 A **portfolio** template built with **Astro** and deployed to the **Cloudflare Workers** edge. Projects are authored as Markdown/MDX content and organized by area (Infrastructure, Observability, Automation/CI-CD and Platform). Includes a light/dark theme.
 
-🔗 **Live demo:** https://marcio-portfolio.marcioaraujo.workers.dev/
+🔗 **Live demo:** https://portfolio.marcioaraujo.workers.dev/
 
 ## Highlights
 
 - ✅ Project showcase with a category-filterable gallery
 - ✅ Dedicated page per project, with stack, demo and source links
 - ✅ Light/dark theme (follows the system, with a manual toggle and persistence) that survives view transitions
-- ✅ "Aurora Glassmorphism" design: Outfit + Inter type, frosted-glass cards with backdrop blur, drifting aurora gradient blobs, a subtle grid background, spotlight-on-hover cards and a blurred sticky header
+- ✅ Hero with an isometric cluster map generated at build time from the featured projects (pure SVG, no client JS)
+- ✅ Solid night-blue surfaces with one warm accent; Red Hat Display/Text/Mono type; all colors are tokens in `global.css`
+- ✅ Project pages with a table of contents
 - ✅ Smooth client-side navigation via Astro view transitions
 - ✅ SEO with canonical URLs, OpenGraph and sitemap
 - ✅ Markdown for the content
@@ -30,14 +32,14 @@ src/
 │       ├── index.astro       # Category-filterable gallery
 │       └── [...slug].astro   # Per-project page
 ├── layouts/
+│   ├── Base.astro            # Page shell: head, header, main, footer
 │   └── ProjectPost.astro     # Project page layout
 ├── components/
 │   ├── BaseHead.astro        # <head>, metadata, theme anti-flash script + view transitions
-│   ├── Header.astro          # Navigation + social links + theme toggle
+│   ├── ClusterMap.astro      # Hero illustration: featured projects as lit nodes
+│   ├── Header.astro          # Navigation + theme toggle
 │   ├── Footer.astro
-│   ├── HeaderLink.astro
 │   ├── ProjectCard.astro     # Project card in the gallery/home
-│   ├── TechBadge.astro       # Technology badge
 │   └── ThemeToggle.astro     # Light/dark theme button
 └── styles/
     └── global.css            # Global styles + design tokens for the light/dark themes

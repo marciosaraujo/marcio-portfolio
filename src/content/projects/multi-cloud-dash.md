@@ -4,7 +4,7 @@ description: "Edge-native dashboard that aggregates real-time health from Cloudf
 category: "observability"
 tech: ["Cloudflare Workers", "React Router 7", "Tailwind CSS", "Vite", "TypeScript"]
 repoUrl: "https://github.com/marciosaraujo/multi-cloud-dash"
-demoUrl: "https://multi-cloud-dash.marciosaraujo.workers.dev"
+demoUrl: "https://multi-cloud-dash.marcioaraujo.workers.dev"
 featured: true
 coverImage: "/projects/multi-cloud-dash.svg"
 date: 2026-06-15

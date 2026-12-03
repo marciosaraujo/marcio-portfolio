@@ -1,0 +1,175 @@
+---
+// Isometric "cluster" drawn at build time. Every block is a node; the lit ones
+// are the featured projects, labelled and linked.
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+	projects: CollectionEntry<'projects'>[];
+}
+// One slot per lit node, in grid coordinates. Extra projects are not drawn.
+const SLOTS = [
+	[0, 4],
+	[4, 1],
+	[6, 7],
+];
+const lit = Astro.props.projects.slice(0, SLOTS.length).map((p, n) => ({ id: p.id, at: SLOTS[n] }));
+
+const W = 46; // half tile width
+const H = 23; // half tile height
+const iso = (i: number, j: number) => [(i - j) * W, (i + j) * H];
+const mod = (n: number, m: number) => ((n % m) + m) % m;
+
+// Every third row and column is an aisle, where the traffic runs.
+const HEIGHTS = [12, 22, 36];
+const LIT_HEIGHT = 92;
+const blocks: { x: number; y: number; h: number; lit: boolean; depth: number }[] = [];
+for (let i = -14; i <= 20; i++) {
+	for (let j = -14; j <= 20; j++) {
+		if (mod(i, 3) === 2 || mod(j, 3) === 2) continue;
+		const [x, y] = iso(i, j);
+		if (x < -760 || x > 900 || y < -420 || y > 680) continue;
+		const isLit = lit.some(({ at }) => at[0] === i && at[1] === j);
+		const h = isLit ? LIT_HEIGHT : HEIGHTS[mod(i * 7 + j * 13 + i * j * 5, 3)];
+		blocks.push({ x, y, h, lit: isLit, depth: i + j });
+	}
+}
+blocks.sort((a, b) => a.depth - b.depth);
+
+const a = 40; // half block width
+const b = 20; // half block height
+const line = (points: number[][]) => 'M' + points.map(([i, j]) => iso(i, j).join(' ')).join('L');
+const routes = [
+	line([[4, 1], [4, 2], [2, 2], [2, 5], [0, 5], [0, 4]]),
+	line([[0, 4], [0, 5], [5, 5], [5, 7], [6, 7]]),
+	line([[4, 1], [5, 1], [5, 7], [6, 7]]),
+	line([[-14, 5], [0, 5]]),
+	line([[5, 1], [5, -14]]),
+	line([[5, 7], [5, 20]]),
+];
+---
+
+<svg class="cluster" viewBox="-400 -170 800 560" role="group" aria-label="Map of deployed projects">
+	<defs>
+		{
+			[...HEIGHTS, LIT_HEIGHT].map((h) => (
+				<g id={`node-${h}`}>
+					<path class="l" d={`M${-a} ${-h}L0 ${b - h}V${b}L${-a} 0z`} />
+					<path class="r" d={`M${a} ${-h}L0 ${b - h}V${b}L${a} 0z`} />
+					<path class="t" d={`M0 ${-b - h}L${a} ${-h}L0 ${b - h}L${-a} ${-h}z`} />
+					{Array.from({ length: Math.floor((h - 4) / 8) }, (_, n) => (
+						<path class="slot" d={`M${-a + 7} ${-h + 11 + n * 8}l26 13`} />
+					))}
+				</g>
+			))
+		}
+		<radialGradient id="pool">
+			<stop offset="0" stop-color="var(--accent)" stop-opacity="0.5"></stop>
+			<stop offset="1" stop-color="var(--accent)" stop-opacity="0"></stop>
+		</radialGradient>
+	</defs>
+
+	<g aria-hidden="true">
+		{routes.map((d) => <path class="route" d={d} />)}
+		{routes.map((d) => <path class="packet" d={d} pathLength="100" />)}
+		{
+			blocks.map(({ x, y, h, lit }) => (
+				<>
+					{lit && <ellipse cx={x} cy={y} rx="150" ry="75" fill="url(#pool)" />}
+					<use href={`#node-${h}`} x={x} y={y} class={lit ? 'lit' : undefined} />
+				</>
+			))
+		}
+	</g>
+
+	{
+		lit.map(({ id, at }) => {
+			const [x, y] = iso(at[0], at[1]);
+			const top = y - LIT_HEIGHT;
+			const width = id.length * 9.1 + 28; // Red Hat Mono advance at 15px, plus padding
+			return (
+				<a href={`/projects/${id}/`}>
+					<path class="lead" d={`M${x} ${top}V${top - 46}`} />
+					<rect x={x - width / 2} y={top - 78} width={width} height="34" rx="6" />
+					<text x={x} y={top - 56} text-anchor="middle">{id}</text>
+				</a>
+			);
+		})
+	}
+</svg>
+
+<style>
+	.cluster {
+		display: block;
+		overflow: visible;
+		--t: var(--node-t);
+		--l: var(--node-l);
+		--r: var(--node-r);
+		--slot: var(--node-slot);
+	}
+	.lit {
+		--t: var(--lit-t);
+		--l: var(--lit-l);
+		--r: var(--lit-r);
+		--slot: var(--lit-slot);
+	}
+	.t {
+		fill: var(--t);
+	}
+	.l {
+		fill: var(--l);
+	}
+	.r {
+		fill: var(--r);
+	}
+	.slot {
+		stroke: var(--slot);
+		stroke-width: 2;
+	}
+	.route,
+	.packet {
+		fill: none;
+		stroke: var(--accent);
+		stroke-width: 2;
+		stroke-opacity: 0.35;
+	}
+	.packet {
+		stroke-width: 4;
+		stroke-opacity: 1;
+		stroke-linecap: round;
+		stroke-dasharray: 5 95;
+		stroke-dashoffset: 5;
+		animation: travel 6s linear infinite;
+	}
+	.packet:nth-of-type(even) {
+		animation-duration: 8s;
+	}
+	@keyframes travel {
+		to {
+			stroke-dashoffset: -95;
+		}
+	}
+	a {
+		outline: none;
+	}
+	.lead {
+		stroke: var(--accent);
+		stroke-width: 2;
+	}
+	rect {
+		fill: var(--bg);
+		stroke: var(--accent);
+		stroke-width: 1.5;
+	}
+	text {
+		font: 500 15px var(--font-mono);
+		fill: var(--ink);
+	}
+	a:hover rect,
+	a:focus-visible rect {
+		fill: var(--accent);
+	}
+	a:hover text,
+	a:focus-visible text {
+		fill: var(--on-accent);
+	}
+</style>
