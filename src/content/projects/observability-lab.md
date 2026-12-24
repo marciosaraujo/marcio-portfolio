@@ -6,7 +6,7 @@ tech: ["SLOs", "Tracing", "Chaos engineering", "React Router 7", "Cloudflare Wor
 repoUrl: "https://github.com/marciosaraujo/observability-lab"
 demoUrl: "https://observability-lab.marcioaraujo.workers.dev"
 featured: true
-coverImage: "/projects/multi-cloud-dash.svg"
+coverImage: "/projects/observability-lab.svg"
 date: 2026-12-03
 order: 5
 ---
