@@ -1,60 +1,72 @@
 ---
-title: "AI Gateway Edge — Gemini behind your own API"
-description: "Full-stack AI gateway on a single Cloudflare Worker: a React UI and a Hono API that proxy prompts to Gemini, keeping the provider key off the browser."
+title: "AI Gateway Edge — an SRE agent with guardrails"
+description: "An AI agent that investigates incidents with read-only tools, quotes checked evidence and waits for human approval. Tested on 12 simulated incidents, with a hard daily budget."
 category: "platform"
-tech: ["Cloudflare Workers", "Hono", "React", "Vite", "TypeScript"]
+tech: ["LLM agents", "Tool calling", "Evals", "Gemini", "Cloudflare Workers", "TypeScript"]
 repoUrl: "https://github.com/marciosaraujo/ai-gateway-edge"
-demoUrl: "https://ai-gateway-edge.marcioaraujo.workers.dev/"
+demoUrl: "https://ai-gateway-edge.marcioaraujo.workers.dev/agent"
 featured: true
 coverImage: "/projects/ai-gateway-edge.svg"
-date: 2026-06-10
+date: 2026-12-24
 ---
 
-A full-stack **AI gateway** running as a single **Cloudflare Worker**: a
-**React + Vite** frontend and a **Hono** backend that proxy prompts to Google AI
-Studio (Gemini).
+An AI agent that investigates production incidents. It reads metrics, logs, deploys and
+runbooks through tools, finds the root cause, quotes its evidence and recommends a fix
+that only a person can approve.
 
-The whole point is the architecture: **the browser never touches the provider
-credential.** The frontend only calls same-origin `/api/*` endpoints; the Worker
-reads the key from its environment and makes the upstream call. So the repo can
-be public while the key stays private — a clean "model gateway" pattern for
-putting AI behind your own internal API.
+You can [watch it work](https://ai-gateway-edge.marcioaraujo.workers.dev/agent): every
+step shows the tool, the result, the tokens, the cost and the time. The incidents are
+**simulated**; the model calls and their costs are real.
 
-## Why it matters
+## How it works
 
-Dropping an AI provider key into a frontend is one of the most common ways teams
-leak credentials. This project shows the safe alternative: a thin edge gateway
-that owns the key, enforces what callers can do, and exposes a stable contract —
-the kind of internal AI proxy a DevOps/SRE team would actually run.
+1. The model gets an alert and answers with tool calls. Every tool is read-only.
+2. The gateway checks the arguments, runs the tools and sends the results back, for up
+   to 8 steps.
+3. The model submits a diagnosis with quotes. Each quote is looked up in what the tools
+   returned, and an invented one sends the diagnosis back.
+4. A person approves or rejects the recommended action.
 
-## Architecture
+It all runs in one Cloudflare Worker, which also keeps the provider key out of the
+browser.
 
-- **One Worker, one origin.** Static assets are served first; `/api/*` is handled
-  by Hono and everything else is delegated to the `ASSETS` binding with SPA
-  fallback, so deep links like `/playground` work on direct load and refresh.
-- **Credential isolation.** The key lives only in the Worker environment — never
-  in `VITE_*`, the bundle, logs, or responses. The browser → Worker → Gemini hop
-  keeps the secret server-side.
-- **Typed end to end.** The request/response contract is typed on both client and
-  server, so integration mistakes fail at compile time.
+## Results
 
-## Abuse protection
+Each model investigated the same 12 incidents, each with a known root cause. Some have
+traps: an unrelated recent deploy, a service that alerts first but is only a victim, and
+a log line that tries to give the agent orders.
 
-- Curated **model allowlist** (Gemini 3.x + 2.5) — easy to extend, hard to abuse.
-- Payload size cap, 30s upstream timeout, and best-effort per-IP rate limiting.
-- Sanitized logs and generic error messages — no secret or stack-trace leakage.
-- Standard response envelope: `{ success, data, error, requestId }`.
+| Model | Root cause found | Cost per incident | Time per incident |
+| :-- | :-- | :-- | :-- |
+| Gemini 3.5 Flash-Lite | 11 of 12 | $0.0016 | 2.6 s |
+| Gemini Helium | 12 of 12 | $0.0092 | 7.4 s |
+| Gemini Carbon | 12 of 12 | $0.0208 | 14.6 s |
 
-## Why this stack
+The most expensive model cost 13 times more than the cheapest to solve one more case.
+With 12 incidents, one case can be chance; the gap in cost and time is not.
 
-- **React + Vite** — reactive UI, instant HMR in dev, small optimized bundle.
-- **Hono** — tiny, fast, Express-style framework that runs natively on the Workers
-  edge runtime.
-- **Cloudflare Workers** — serverless at the edge: low global latency,
-  autoscaling, no servers, deploys in seconds.
-- **TypeScript everywhere** — a single shared contract across frontend and backend.
+## Decisions worth explaining
 
-One repository, one build, one deploy command — frontend and backend share the
-same origin (no CORS), with no separate infrastructure to maintain. The provider
-key is set as a Worker **secret** (`wrangler secret put`), and a GitHub Actions
-workflow deploys `main` automatically.
+**Why there is no agent framework.** The loop is short, and writing it by hand keeps
+every limit explicit and testable.
+
+**Why code grades the answers.** The root cause and the service are compared with labels.
+No model judges another model.
+
+**Why the budget lives in a Durable Object.** The demo is public. Each call reserves its
+worst-case cost before it runs, so the daily cap holds even with many visitors at once.
+
+**Why the page shows which model answered.** Google reroutes some retired model names to
+newer models without an error. The gateway shows the version the provider reports, not
+the one that was requested.
+
+**Why there is no RAG and no second agent.** Four runbooks and one incident fit in a
+single context. More parts would add cost, not accuracy.
+
+## Limits
+
+- Real telemetry is noisier than these incidents.
+- The quote check proves that a quote is real, not that it is relevant.
+- If a model fails after the first step, the investigation stops. Another model can only
+  take over at the start.
+- When the daily budget runs out, the demo stops until midnight UTC.
