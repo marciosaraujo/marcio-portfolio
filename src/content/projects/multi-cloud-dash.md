@@ -1,52 +1,63 @@
 ---
-title: "Multi-Cloud Health Dashboard — every status page in one view"
-description: "Edge-native dashboard that aggregates real-time health from Cloudflare, Azure, AWS, GitHub and Oracle Cloud into a single server-rendered view on a Cloudflare Worker."
+title: "Observability Lab — a shop you can break"
+description: "A simulated online shop for learning observability: inject a fault, then follow it through golden signals, SLO alerts, traces and logs."
 category: "observability"
-tech: ["Cloudflare Workers", "React Router 7", "Tailwind CSS", "Vite", "TypeScript"]
-repoUrl: "https://github.com/marciosaraujo/multi-cloud-dash"
-demoUrl: "https://multi-cloud-dash.marcioaraujo.workers.dev"
+tech: ["SLOs", "Tracing", "Chaos engineering", "React Router 7", "Cloudflare Workers", "TypeScript"]
+repoUrl: "https://github.com/marciosaraujo/observability-lab"
+demoUrl: "https://observability-lab.marcioaraujo.workers.dev"
 featured: true
 coverImage: "/projects/multi-cloud-dash.svg"
-date: 2026-06-15
+date: 2026-12-03
+order: 5
 ---
 
-A single dashboard that answers "is anything on fire?" across every cloud a team
-depends on. Instead of juggling five separate status pages, **Multi-Cloud Health
-Dashboard** aggregates real-time health from **Cloudflare, Azure, AWS, GitHub and
-Oracle Cloud** into one server-rendered view, running entirely on a **Cloudflare
-Worker**.
+An online shop that you can break to see how an incident looks from each side. Choose a
+fault, such as a database outage, and follow it through the charts, the alerts, the
+traces and the logs.
 
-## Why it matters
+The shop and its telemetry are **simulated**. The only real measurements are on the
+[probes page](https://observability-lab.marcioaraujo.workers.dev/probes), which checks
+public endpoints every 5 minutes. It is a teaching lab, not a monitoring tool.
 
-During an incident, the first question is always "is it us or is it the
-provider?" — and finding out means opening a tab per vendor. This project
-collapses that into one screen: a global overview, per-provider service lists,
-and drill-down detail pages, all from the edge with no servers to run.
+## What each page shows
 
-## Architecture
+| Page | What you learn |
+| :-- | :-- |
+| Overview | The four golden signals: latency, traffic, errors and saturation |
+| SLOs | Error budgets and burn-rate alerts |
+| Traces | Where the time went and where the error started |
+| Logs | The same request, in order, joined by its trace ID |
+| Chaos | How to inject latency, errors or a full outage |
+| Real probes | What an outside check can and cannot prove |
 
-- **Edge-native SSR.** **React Router 7** renders on Cloudflare's edge runtime,
-  so the dashboard is fast and crawlable with no client-side fetch waterfall.
-- **Parallel health checks.** Every provider is polled concurrently with a 5s
-  per-check timeout, so one slow upstream never blocks the page.
-- **~60s edge caching.** Responses are cached at the edge to stay fresh without
-  hammering provider status APIs on every request.
-- **No secrets in the browser.** All upstream calls happen server-side in the
-  Worker; nothing sensitive is ever shipped to the client.
+## Experiments to try
 
-## What you see
+- **The database goes down.** Every request waits for a 2-second timeout and then fails,
+  so latency and errors rise together in all four services.
+- **Payment returns errors.** Latency does not change. A dashboard that only shows
+  latency would miss this incident.
+- **One hour of outage.** It uses more than the whole 30-day error budget.
+- **An outage that already ended.** The one-hour window is still high, but the
+  five-minute window is back to normal, so nobody gets paged. Only a ticket stays open.
 
-- **Global overview** — KPIs for healthy providers and impacted services at a
-  glance.
-- **Per-provider lists** — current status for each monitored service.
-- **Service detail** — latency, HTTP status, and endpoint information for a
-  single service.
+## Decisions worth explaining
 
-## Why this stack
+**Why the data is simulated.** Every value is calculated from the service, the minute and
+the fault. The shop needs no database, and the same link shows the same fault.
 
-- **React Router 7** — modern SSR that runs natively on the Workers edge runtime.
-- **Tailwind CSS 4** — a "liquid-glass" dark glassmorphism UI built fast.
-- **Cloudflare Workers** — global low-latency serverless with edge caching and no
-  infrastructure to maintain.
-- **TypeScript end to end** — typed provider adapters and a consistent health
-  contract across the app.
+**Why the fault lives in the URL.** You can share a broken shop with someone, and it does
+not affect other visitors.
+
+**Why each alert uses two windows.** The long one shows that the problem matters. The
+short one shows that it is still happening. The method comes from the
+[Google SRE Workbook](https://sre.google/workbook/alerting-on-slos/).
+
+**Why a refused probe is "unknown", not "down".** A timeout or a 403 means that the probe
+lost visibility. It does not prove that the service failed.
+
+## Limits
+
+- Percentiles are added along the service chain, which is only an approximation.
+- The error budget simulates the last 8 hours and treats the rest of the 30 days as
+  normal.
+- A trace link lasts up to 60 minutes, because the fault moves with the clock.
